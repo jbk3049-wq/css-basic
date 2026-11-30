@@ -793,6 +793,57 @@ button:focus-visible {
   stroke: #3d3d43;
   stroke-width: var(--stroke-slide-nav);
 }
+
+.promo-banner {
+  margin: 72px 0 0;
+}
+.sw-promo-banner a {
+  position: relative;
+  width: 100%;
+  max-width: var(--layout-max);
+  margin: 0 auto;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sw-promo-banner a .banner-img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  max-width: 24.5%;
+  display: inline-block;
+}
+.sw-promo-banner a .banner-img.right {
+  right: 0;
+  left: auto;
+}
+.sw-promo-banner a .banner-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sw-promo-banner a .cont {
+  padding: 0 30%;
+  text-align: center;
+}
+.sw-promo-banner a .cont strong {
+  display: block;
+  font-size: 28px;
+  font-weight: var(--fw-extrabold);
+  letter-spacing: -0.02em;
+  line-height: var(--lh-tight);
+}
+.sw-promo-banner a .cont p {
+  margin-top: var(--space-2);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: var(--lh-title);
+}
+
 /* main styling end */
 
 /* ========================================
@@ -807,3 +858,55 @@ button:focus-visible {
 }
 
 /* footer styling end */
+
+/* study modal */
+.modal {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 999;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.modal.close {
+  display: none;
+}
+.modal-inner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 400px;
+  transform: translate(-50%, -50%);
+  background-color: #f3f3fa;
+  padding: 8px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.modal-inner strong {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  width: 100%;
+  margin-bottom: 8px;
+}
+.modal-inner p {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+.modal-inner a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  background-color: rgba(26, 26, 26, 0.12);
+  border: 1px solid #3d3d43;
+  border-radius: var(--radius-full);
+}
+.modal-inner .modal-close {
+  font-size: 18px;
+  font-weight: 800px;
+}
