@@ -28,6 +28,7 @@
     <!-- swPromoBanner -->
     <script src="js/swPromoBanner.js" defer></script>
     <script src="js/script.js" defer></script>
+    <script src="js/swHealingTravel.js" defer></script>
   </head>
   <body>
     <div class="wrap">
@@ -920,25 +921,28 @@
           </div>
         </section>
 
-        <!-- 여행 코스 추천 영역 -->
-        <section>
+        <!-- 여행 코스 추천 영역 (2026-12-01 원본 구조 기준, docs/reference/course.md 참고) -->
+        <!-- 지피티 ver. -->
+        <section class="healing-travel">
           <h3>
             <strong>지금 떠나기 좋은 여행 코스 추천!</strong>
           </h3>
-          <div>
-            <!-- swiper slide -->
-            <div>
-              <!-- image slide -->
-              <div>
-                <!-- 대표 카드 하나 -->
-                <div>
+          <!-- 슬라이드를 감싸는 상자 (원본 .wrap, 가운데 정렬) -->
+          <div class="container">
+            <!-- Swiper 구조(swiper > swiper-wrapper > swiper-slide), 학생 카드 1장 + 원본 6장(2026-12-01) = 7장 -->
+            <!-- 원본의 카드 겹침(3D) 모양은 Swiper 옵션이라 지금은 빼요 -->
+            <div class="swiper sw-healing-travel">
+              <div class="swiper-wrapper">
+                <!-- 카드 1 (학생이 저장한 카드 (지금 원본에는 없음 · 그라데이션 색 측정 불가)) -->
+                <div class="swiper-slide">
                   <a href="#">
                     <span>
                       <img
                         src="assets/images/healing_travel_1.png"
-                        alt="여행코스 추천 카드 이미지-1"
+                        alt="문학과 낭만이 흐르는 평창 봉평 여행"
                       />
                     </span>
+                    <!-- 제목 묶음: 아래쪽 색 그라데이션 -->
                     <div>
                       <strong>
                         문학과 낭만이 흐르는 <br />
@@ -946,20 +950,245 @@
                       </strong>
                     </div>
                   </a>
-                  <button>좋아요</button>
+                  <button aria-label="좋아요">
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M12 20.5s-7.5-4.6-7.5-10.1C4.5 7.4 6.6 5.5 9 5.5c1.3 0 2.4.6 3 1.6.6-1 1.7-1.6 3-1.6 2.4 0 4.5 1.9 4.5 4.9 0 5.5-7.5 10.1-7.5 10.1z"
+                        fill="#000"
+                        fill-opacity="0.6"
+                        stroke="#fff"
+                        stroke-width="1.8"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <!-- 카드 2 (원본 1 · --base-rgb: 226, 84, 172) -->
+                <div class="swiper-slide">
+                  <a href="#">
+                    <span>
+                      <img
+                        src="assets/images/healing_travel_2.png"
+                        alt="감성이 머무는 동해 여행"
+                      />
+                    </span>
+                    <div>
+                      <strong>
+                        파도 소리 따라 걷는 시간🌊 <br />
+                        감성이 머무는 동해 여행
+                      </strong>
+                    </div>
+                  </a>
+
+                  <button aria-label="좋아요">
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M12 20.5s-7.5-4.6-7.5-10.1C4.5 7.4 6.6 5.5 9 5.5c1.3 0 2.4.6 3 1.6.6-1 1.7-1.6 3-1.6 2.4 0 4.5 1.9 4.5 4.9 0 5.5-7.5 10.1-7.5 10.1z"
+                        fill="#000"
+                        fill-opacity="0.6"
+                        stroke="#fff"
+                        stroke-width="1.8"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <!-- 카드 3 (원본 2 · --base-rgb: 255, 85, 7) -->
+                <div class="swiper-slide">
+                  <a href="#">
+                    <span>
+                      <img
+                        src="assets/images/healing_travel_3.png"
+                        alt="걷고 보고 맛보는 대전 여행"
+                      />
+                    </span>
+                    <div>
+                      <strong>
+                        빵만 먹고 오기엔 아쉬워! <br />
+                        걷고 보고 맛보는 대전 여행
+                      </strong>
+                    </div>
+                  </a>
+                  <button aria-label="좋아요">
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M12 20.5s-7.5-4.6-7.5-10.1C4.5 7.4 6.6 5.5 9 5.5c1.3 0 2.4.6 3 1.6.6-1 1.7-1.6 3-1.6 2.4 0 4.5 1.9 4.5 4.9 0 5.5-7.5 10.1-7.5 10.1z"
+                        fill="#000"
+                        fill-opacity="0.6"
+                        stroke="#fff"
+                        stroke-width="1.8"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <!-- 카드 4 (원본 3 · --base-rgb: 22, 22, 19) -->
+                <div class="swiper-slide">
+                  <a href="#">
+                    <span>
+                      <img
+                        src="assets/images/healing_travel_4.png"
+                        alt="사진으로 만나는 서울 이야기"
+                      />
+                    </span>
+                    <div>
+                      <strong>
+                        손끝과 일상, 사진으로 <br />
+                        만나는 서울의 이야기📸
+                      </strong>
+                    </div>
+                  </a>
+                  <button aria-label="좋아요">
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M12 20.5s-7.5-4.6-7.5-10.1C4.5 7.4 6.6 5.5 9 5.5c1.3 0 2.4.6 3 1.6.6-1 1.7-1.6 3-1.6 2.4 0 4.5 1.9 4.5 4.9 0 5.5-7.5 10.1-7.5 10.1z"
+                        fill="#000"
+                        fill-opacity="0.6"
+                        stroke="#fff"
+                        stroke-width="1.8"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <!-- 카드 5 (원본 4 · --base-rgb: 57, 40, 19) -->
+                <div class="swiper-slide">
+                  <a href="#">
+                    <span>
+                      <img
+                        src="assets/images/healing_travel_5.png"
+                        alt="조계산과 순천 여행"
+                      />
+                    </span>
+                    <div>
+                      <strong>
+                        천년의 숨결이 머문 조계산 <br />
+                        고요한 순천의 하루🌄
+                      </strong>
+                    </div>
+                  </a>
+                  <button aria-label="좋아요">
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M12 20.5s-7.5-4.6-7.5-10.1C4.5 7.4 6.6 5.5 9 5.5c1.3 0 2.4.6 3 1.6.6-1 1.7-1.6 3-1.6 2.4 0 4.5 1.9 4.5 4.9 0 5.5-7.5 10.1-7.5 10.1z"
+                        fill="#000"
+                        fill-opacity="0.6"
+                        stroke="#fff"
+                        stroke-width="1.8"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <!-- 카드 6 (원본 5 · --base-rgb: 96, 124, 47) -->
+                <div class="swiper-slide">
+                  <a href="#">
+                    <span>
+                      <img
+                        src="assets/images/healing_travel_6.png"
+                        alt="상주 함창 여행"
+                      />
+                    </span>
+                    <div>
+                      <strong>
+                        명주실 따라 취향을 잇는 <br />
+                        상주 함창 여행🧵
+                      </strong>
+                    </div>
+                  </a>
+                  <button aria-label="좋아요">
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M12 20.5s-7.5-4.6-7.5-10.1C4.5 7.4 6.6 5.5 9 5.5c1.3 0 2.4.6 3 1.6.6-1 1.7-1.6 3-1.6 2.4 0 4.5 1.9 4.5 4.9 0 5.5-7.5 10.1-7.5 10.1z"
+                        fill="#000"
+                        fill-opacity="0.6"
+                        stroke="#fff"
+                        stroke-width="1.8"
+                      />
+                    </svg>
+                  </button>
                 </div>
               </div>
-              <!-- pagination -->
-              <div>
-                <div>
-                  <button>이전</button>
+
+              <!-- 이전·다음 버튼 + 점 페이지 표시 (원본 .page_btn, AI 영역 버튼과 같은 모양) -->
+              <div class="page-btn">
+                <div class="swiper-button-next">
+                  <button aria-label="이전 카드">
+                    <span>
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M19 9L12 16L5 9"
+                          stroke="#3D3D43"
+                          stroke-width="1.6"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  </button>
                 </div>
-                <div>
-                  <button>다음</button>
+                <div class="swiper-button-next">
+                  <button aria-label="다음 카드">
+                    <span>
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M19 9L12 16L5 9"
+                          stroke="#3D3D43"
+                          stroke-width="1.6"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  </button>
                 </div>
-                <div>
-                  <!-- 인디케이터 형태의 페이지네이션 -->
-                </div>
+                <!-- 점 모양 페이지 표시: 점은 Swiper가 만들어요 -->
+                <div class="swiper-pagination"></div>
               </div>
             </div>
           </div>
