@@ -1,507 +1,357 @@
-/* ========================================
-   CSS 초기화
-   브라우저마다 다르게 적용되는 기본 스타일을 초기화
-======================================== */
-
+/* CSS 초기화 */
 * {
-  margin: 0; /* 바깥 여백 */
-  padding: 0; /* 안쪽 여백 (피그마: Padding) */
-  box-sizing: border-box; /* 너비·높이에 안쪽 여백과 테두리 포함 */
+  margin: 0; /* 요소 바깥쪽 여백을 설정 (Figma: 바깥 간격 개념) */
+  padding: 0; /* 요소 안쪽 여백을 설정 (Figma: Padding) */
+  box-sizing: border-box; /* 요소의 실제 너비·높이에 padding과 border를 포함할지 설정 */
 }
-
 *::before,
 *::after {
-  box-sizing: border-box; /* 가상 요소에도 동일한 크기 계산 방식 적용 */
+  box-sizing: border-box;
 }
-
 html {
-  overflow-x: hidden; /* 가로 방향으로 넘치는 내용 숨김 */
+  overflow-x: hidden; /* 가로 방향으로 넘치는 콘텐츠를 숨김 */
 }
-
 body {
-  font-family: var(--font-base); /* 글꼴 종류 (피그마: Typography - Font) */
-  font-size: var(--fs-base); /* 글자 크기 (피그마: Typography - Size) */
-  font-weight: var(--fw-regular); /* 글자 굵기 (피그마: Typography - Weight) */
-  color: var(--color-text); /* 글자 색상 (피그마: Text - Fill) */
-  line-height: var(--lh-base); /* 줄 간격 (피그마: Line height) */
-  letter-spacing: var(--ls-base); /* 글자 사이 간격 (피그마: Letter spacing) */
-  background-color: var(--color-white); /* 배경 색상 (피그마: Fill) */
-  word-break: keep-all; /* 단어가 중간에 끊기지 않도록 줄바꿈 */
+  font-family: var(--font-base); /* 글꼴 종류를 설정 (Figma: Font) */
+  font-size: var(--fs-base); /* 글자 크기를 설정 (Figma: Size) */
+  font-weight: var(--fw-regular); /* 글자 굵기를 설정 (Figma: Weight) */
+  color: var(--color-text); /* 글자색을 설정 (Figma: Text color) */
+  line-height: var(--lh-base); /* 줄 간격을 설정 (Figma: Line height) */
+  letter-spacing: var(
+    --ls-base
+  ); /* 글자 사이 간격을 설정 (Figma: Letter spacing) */
+  background-color: var(--color-white); /* 요소의 배경색을 설정 (Figma: Fill) */
+  word-break: keep-all; /* 단어가 줄 끝에서 끊기는 방식을 설정 */
 }
-
 ul,
 li {
-  list-style: none; /* 목록 앞의 점·번호 제거 */
+  list-style: none; /* 목록 앞에 붙는 기호나 번호 표시 방식을 설정 */
 }
 
 a {
-  color: inherit; /* 부모 요소의 글자색 상속 (피그마: Text - Fill) */
-  text-decoration: none; /* 링크 밑줄 제거 */
+  color: inherit;
+  text-decoration: none; /* 글자 밑줄·취소선 등의 장식을 설정 */
 }
 
 img {
-  vertical-align: middle; /* 이미지의 세로 정렬 */
-  border: 0; /* 이미지 테두리 제거 (피그마: Stroke) */
+  vertical-align: middle; /* 인라인 요소의 세로 정렬 위치를 설정 */
+  border: 0; /* 요소 테두리의 두께·모양·색상을 설정 (Figma: Stroke) */
 }
-
 button {
-  margin: 0; /* 바깥 여백 초기화 */
-  padding: 0; /* 안쪽 여백 초기화 (피그마: Padding) */
-  border: 0; /* 기본 테두리 제거 (피그마: Stroke) */
-  background: none; /* 기본 배경 제거 (피그마: Fill) */
-  font: inherit; /* 부모의 폰트 설정 상속 */
-  color: inherit; /* 부모의 글자색 상속 (피그마: Text - Fill) */
-  line-height: inherit; /* 부모의 줄 간격 상속 (피그마: Typography - Line height) */
-  text-align: center; /* 글자 가운데 정렬 (피그마: Typography - Text alignment) */
-  cursor: pointer; /* 마우스를 올리면 손가락 모양 표시 */
-  appearance: none; /* 브라우저/OS 기본 버튼 모양 제거 */
-  -webkit-appearance: none; /* 일부 브라우저의 기본 버튼 모양 제거 */
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none; /* 배경 이미지·색상·반복·위치 등을 한 번에 설정 */
+  font: inherit; /* 폰트 종류·크기·굵기·줄간격 상속 */
+  color: inherit; /* 글자색 상속 */
+  line-height: inherit;
+  text-align: center; /* 글자와 인라인 콘텐츠의 가로 정렬을 설정 (Figma: Text alignment) */
+  cursor: pointer; /* 마우스를 올렸을 때 커서 모양을 설정 */
+  appearance: none; /* 브라우저/OS 기본 모양 제거 */
+  -webkit-appearance: none; /* 일부 브라우저의 기본 컨트롤 디자인을 끔 */
 }
-
 button:focus-visible {
-  outline: 2px solid #000; /* 키보드로 선택했을 때 표시되는 윤곽선 */
-  outline-offset: 2px; /* 윤곽선과 버튼 사이 간격 */
+  outline: 2px solid #000; /* 요소 바깥쪽에 포커스 표시 테두리를 설정 */
+  outline-offset: 2px; /* 포커스 테두리와 요소 사이의 간격을 설정 */
 }
 
-/* ========================================
-   전체 공통 영역
-======================================== */
-
-/* 페이지 전체를 감싸는 바깥 영역 */
+/* styling */
 .wrap {
-  width: 100%; /* 부모 영역의 너비 전체 사용 (피그마: Width) */
+  width: 100%; /* 요소의 너비를 설정 (Figma: Width) */
 }
 
-/* ========================================
-   HEADER 영역
-   사이트 상단 로고, 메뉴, 유틸리티 영역
-======================================== */
-
-/* 사이트 상단 헤더 전체 */
+/* header styling start */
 .header {
-  position: fixed; /* 화면에 고정하여 스크롤해도 같은 위치 유지 */
-  top: 0; /* 화면 위쪽에 붙임 */
-  left: 0; /* 화면 왼쪽에 붙임 */
-  right: 0; /* 화면 오른쪽에 붙임 */
-  /* width: 100%; 화면 너비 전체 사용 */
-  height: 90px; /* 헤더 높이 (피그마: Height) */
-  z-index: var(
-    --z-header
-  ); /* 다른 요소와 겹칠 때 앞뒤 순서 지정 (피그마: Layer order) */
-  background-color: var(--color-white); /* 임시 배경 색상 (피그마: Fill) */
-  box-shadow: 1px 1px 6px rgba(26, 26, 26, 0.12); /* 헤더 바깥쪽 그림자 (피그마: Effects - Drop shadow) */
+  position: fixed; /* 요소를 배치하는 기준 방식을 설정 */
+  top: 0; /* 위쪽 기준 위치에서 떨어질 거리를 설정 */
+  left: 0; /* 왼쪽 기준 위치에서 떨어질 거리를 설정 */
+  right: 0; /* 오른쪽 기준 위치에서 떨어질 거리를 설정 */
+  /* width: 100%; */
+  height: var(--header-height); /* 요소의 높이를 설정 (Figma: Height) */
+  z-index: var(--z-header); /* 겹쳐 있는 요소의 앞뒤 순서를 설정 */
+  background-color: var(--color-white);
+  box-shadow: 1px 1px 6px rgba(26, 26, 26, 0.12); /* 요소 바깥쪽에 그림자를 설정 (Figma: Effects > Drop shadow) */
 }
-
 .header .inner {
   /* position: relative; */
-
-  width: 100%; /* 너비 (피그마: Width) */
-  max-width: 1280px; /* 최대 너비 */
-  height: 100%; /* 부모 높이 전체 사용 (피그마: Height) */
+  width: 100%;
+  max-width: 1280px; /* 요소 너비가 커질 수 있는 최대값을 설정 */
+  height: 100%;
   /* background-color: thistle; */
-  margin: 0 auto; /* 좌우 바깥 여백 자동 → 가운데 배치 */
-  display: flex; /* 자식 요소를 Flex 방식으로 배치 (피그마: Auto Layout (Flex일 때)) */
-  align-items: center; /* 세로 방향 가운데 정렬 (피그마: Auto Layout 정렬) */
-  justify-content: space-between; /* 좌우 양 끝으로 배치 (피그마: Auto Layout 정렬) */
+  margin: 0 auto;
+  display: flex; /* 요소의 화면 표시 및 내부 배치 방식을 설정 */
+  align-items: center; /* 여러 항목을 교차축 방향으로 정렬 (Figma: Auto Layout 정렬) */
+  justify-content: space-between; /* 여러 항목을 주축 방향으로 정렬·분배 (Figma: Auto Layout 분배) */
 }
-
-/* 사이트 로고 영역 */
 .logo {
-  position: relative; /* 내부 absolute 요소의 배치 기준점 */
+  position: relative;
 }
-
-/* 주요 내비게이션 영역 */
 .nav {
   /* position: relative; */
-
   height: 100%;
 }
-
-/* 1차 메뉴들을 가로로 배치하는 부모 영역 */
 .depth1-wrap {
   /* position: relative; */
-
-  height: 100%; /* 높이 (피그마: Height) */
-  display: flex; /* 메뉴 항목을 가로로 배치 (피그마: Auto Layout (Flex일 때)) */
-  gap: 32px; /* 메뉴 사이 간격 (피그마: Auto Layout - Gap) */
+  height: 100%;
+  display: flex;
+  gap: 32px; /* 배치된 항목 사이의 간격을 설정 (Figma: Auto Layout item spacing) */
 }
-
-/* 1차 여행 메뉴 항목 */
 .depth1-travel {
   /* position: relative; */
 }
-
-/* 1차 메뉴 버튼 */
 .depth1-btn {
 }
-
-/* 1차 추천 메뉴 항목 */
 .depth1-rec {
   /* position: relative; */
 }
-
-/* 1차 테마 메뉴 항목 */
 .depth1-theme {
   /* position: relative; */
 }
-
-/* 1차 지역 메뉴 항목 */
 .depth1-area {
   /* position: relative; */
 }
-
-/* 추가 메뉴 항목 */
 .add-type {
   /* position: relative; */
 }
 
-/* 1차 메뉴 안에 있는 링크 공통 스타일 */
 .depth1-wrap > li > a {
-  display: flex; /* 링크 내부 요소를 Flex 방식으로 배치 (피그마: Auto Layout (Flex일 때)) */
+  display: flex;
   height: 100%;
-  align-items: center; /* 세로 방향 가운데 정렬 (피그마: Auto Layout - Alignment (교차축)) */
-  gap: 10px; /* 내부 요소 사이 간격 (피그마: Gap) */
-  padding: 0 10px; /* 좌우 안쪽 여백 (피그마: Padding) */
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
   font-size: var(--fs-lg);
   font-weight: 600;
-  letter-spacing: -0.01em; /* 글자 사이 간격 (피그마: Typography - Letter spacing) */
-  line-height: 1; /* 줄 간격 (피그마: Typography - Line height) */
+  letter-spacing: -0.01em;
+  line-height: 1;
 }
-
-/* 마우스 오버 시 표시할 2차 메뉴 영역 */
 .depth2-wrap {
-  display: none; /* 기본 상태에서는 숨김 */
-  position: absolute; /* 기준 요소를 기준으로 위치 지정 (피그마: Absolute position (Auto Layout)) */
-  top: 100%; /* 기준 요소 바로 아래에 배치 */
-  left: 0; /* 왼쪽 기준점에 맞춤 */
-  width: 100%; /* 너비 전체 사용 (피그마: Width) */
+  display: none; /* 서브메뉴는 기본적으로 숨김 */
+  position: absolute; /* 상위 요소 기준으로 서브메뉴 위치를 잡음 */
+  top: 100%;
+  left: 0;
+  width: 100%;
   background-color: #b4adad;
   z-index: 1;
 }
 
-/* 검색·로그인 등 헤더 보조 기능 묶음 */
 .header-util {
   position: relative;
-  display: flex; /* 자식 요소 가로 배치 (피그마: Auto Layout (Flex일 때)) */
+  display: flex;
   height: 38px;
   align-items: center;
-  gap: 12px; /* 항목 사이 간격 (피그마: Auto Layout - Gap) */
+  gap: 12px;
 }
-
-/* 보조 기능의 작은 항목들을 가로 정렬 */
 .util-sub {
-  position: relative; /* 내부 요소의 배치 기준점 */
+  position: relative;
   display: flex;
   align-items: center;
   gap: 4px;
   height: 100%;
 }
-
-/* 언어 선택 버튼과 목록을 감싸는 기준 영역 */
 .language-wrap {
-  position: relative; /* 언어 목록의 absolute 배치 기준점 */
+  position: relative;
   background-color: blueviolet;
   height: 100%;
 }
-
-/* 언어 선택 버튼 */
 .language-wrap > button {
-  display: flex; /* 버튼 내부 요소 Flex 배치 (피그마: Auto Layout (Flex일 때)) */
+  display: flex;
   align-items: center;
   height: 100%;
 }
-
-/* 언어 선택 시 펼쳐지는 목록 */
 .language-layer {
-  display: none;
-  position: absolute; /* 부모 요소 기준으로 위치 지정 (피그마: Absolute position (Auto Layout)) */
-  left: 0; /* 왼쪽 정렬 */
-  top: 38px; /* 위쪽 기준에서 38px 아래 */
-  background-color: var(--color-white); /* 흰색 배경 (피그마: Fill) */
+  display: none; /* 언어 선택 레이어는 기본적으로 숨김 */
+  position: absolute;
+  left: 0;
+  top: 38px;
+  background-color: var(--color-white);
 }
-
 /* header styling end */
 
-/* ========================================
-   MAIN 영역
-   페이지의 주요 콘텐츠 영역
-======================================== */
-
-/* 메인 콘텐츠 전체 */
+/* main styling start */
 .main {
-  width: 100%; /* 화면 너비 전체 사용 (피그마: Width) */
+  width: 100%;
   /* margin-top: 90px; */
-
   /* background-color: wheat; */
 }
-
-/* ----------------------------------------
-   메인 비주얼(히어로) 영역
-   큰 배너 이미지와 배너 안의 문구·버튼·컨트롤
----------------------------------------- */
-
+/* hero section */
 .hero-sec {
-  margin: 162px auto 0; /* 위쪽 여백 162px, 좌우 자동 가운데 정렬 */
+  margin: 162px auto 0;
 }
-
 .sw-hero {
 }
-
-/* 히어로 슬라이드 한 장의 전체 영역 */
 .sw-hero .swiper-slide {
   position: relative;
-  width: 940px; /* 슬라이드 너비 (피그마: Width) */
-  height: 626px; /* 슬라이드 높이 (피그마: Height) */
-  border-radius: var(--radius-lg); /* 모서리 둥글기 (피그마: Corner radius) */
-  overflow: hidden; /* 영역을 벗어나는 이미지나 내용 숨김 (피그마: Clip content) */
+  width: 940px;
+  height: 626px;
+  border-radius: var(
+    --radius-lg
+  ); /* 요소 모서리를 둥글게 설정 (Figma: Corner radius) */
+  overflow: hidden; /* 영역을 벗어난 콘텐츠의 표시 방식을 설정 */
 }
-
-/* 히어로 이미지 영역 */
 .sw-hero .hero-img {
-  display: block; /* 이미지 영역을 블록 요소로 표시 */
-  width: 100%; /* 부모 너비 전체 사용 (피그마: Width) */
+  display: block;
+  width: 100%;
   height: 100%;
 }
-
-/* 히어로 이미지 자체 */
 .sw-hero .hero-img img {
   width: 100%;
   height: 100%;
-  object-fit: cover; /* 이미지 비율을 유지하면서 영역을 꽉 채움 (피그마: Image - Fill mode (Cover/Crop)) */
+  object-fit: cover; /* 이미지가 정해진 영역 안에 맞춰지는 방식을 설정 */
 }
-
-/* 히어로 배너 안의 텍스트 링크 영역 */
 .sw-hero .swiper-slide a {
-  position: absolute; /* 부모 기준으로 위치 지정 (피그마: Absolute position (Auto Layout)) */
-  left: var(--space-12); /* 왼쪽 위치 */
-  bottom: var(--space-12); /* 아래쪽 위치 */
-  width: 630px; /* 텍스트 영역 너비 (피그마: Width) */
-
+  position: absolute;
+  left: var(--space-12);
+  bottom: var(--space-12); /* 아래쪽 기준 위치에서 떨어질 거리를 설정 */
+  width: 630px;
   /* z-index: 5; */
 }
-
-/* 히어로 메인 제목 */
 .sw-hero .swiper-slide a strong {
-  display: block; /* 한 줄 전체를 차지하는 블록 요소 */
-  font-size: var(
-    --fs-display
-  ); /* 큰 제목 글자 크기 (피그마: Typography - Size) */
+  display: block;
+  font-size: var(--fs-display);
   font-weight: var(--fw-extrabold);
   line-height: var(--lh-tight);
-  color: var(--color-white); /* 글자색 (피그마: Text - Fill) */
-  margin-top: 40px; /* 위쪽 바깥 여백 */
+  color: var(--color-white);
+  margin-top: 40px; /* 요소 위쪽 바깥 여백을 설정 */
 }
-
-/* 히어로 부가 설명 */
 .sw-hero .swiper-slide a em {
-  display: block; /* 블록 요소로 표시 */
+  display: block;
   font-size: var(--fs-lg);
-  font-style: normal; /* 기본 기울임 스타일 제거 */
-  color: var(
-    --color-white-75
-  ); /* 투명도가 적용된 흰색 계열 글자색 (피그마: Text - Fill) */
-  padding-top: 9px; /* 위쪽 안쪽 여백 (피그마: Padding (Top)) */
+  font-style: normal; /* 글자 기울임 등의 글꼴 스타일을 설정 (Figma: Italic) */
+  color: var(--color-white-75);
+  padding-top: 9px; /* 요소 안쪽 위쪽 여백을 설정 */
 }
-
-/* 히어로 자세히 보기 버튼 */
 .sw-hero .swiper-slide a .view {
-  display: inline-flex; /* 내용 크기만큼 영역을 차지하며 Flex 배치 (피그마: Auto Layout (Flex일 때)) */
+  display: inline-flex;
   /* width: fit-content; */
-
   align-items: center;
-  gap: 3px; /* 내부 요소 사이 간격 (피그마: Auto Layout - Gap) */
-  height: 32px; /* 버튼 높이 (피그마: Height) */
+  gap: 3px;
+  height: 32px;
   padding: 0 16px;
   font-size: var(--fs-sm);
   color: var(--color-white);
-  border: 1px solid var(--color-white-50); /* 테두리 두께·종류·색상 (피그마: Stroke) */
+  border: 1px solid var(--color-white-50);
   border-radius: var(--radius-sm);
   margin-top: 31px;
 }
-
-/* 자세히 보기 버튼 안의 화살표 아이콘 */
 .sw-hero .swiper-slide a .view .rt {
-  width: var(--icon-sm); /* 아이콘 너비 (피그마: Width) */
-  height: var(--icon-sm); /* 아이콘 높이 (피그마: Height) */
-  transform: rotate(
-    -90deg
-  ); /* 아이콘을 -90도 회전 (피그마: Rotation (rotate일 때)) */
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  transform: rotate(-90deg); /* 요소의 위치·크기·회전 등을 시각적으로 변형 */
 }
-
-/* 자세히 보기 버튼 안의 SVG */
 .sw-hero .swiper-slide a .view svg {
   width: 100%;
   height: 100%;
 }
-
-/* SVG 선 모양 */
 .sw-hero .swiper-slide a .view svg path {
-  stroke: currentColor; /* 현재 글자색을 SVG 선 색상으로 사용 */
-  stroke-width: 2px; /* SVG 선 두께 */
+  stroke: currentColor; /* SVG 선의 색상을 설정 */
+  stroke-width: 2px; /* SVG 선의 두께를 설정 */
 }
 
-/* 히어로 좌우 이동 버튼 */
 .sw-hero .nav-btn .btn-pg-icon-full-lg {
-  width: var(--btn-icon-lg); /* 버튼 너비 (피그마: Width) */
+  width: var(--btn-icon-lg);
   height: var(--btn-icon-lg);
-  border-radius: var(--radius-full); /* 원형 모서리 (피그마: Corner radius) */
-  background-color: var(--color-black-40); /* 반투명 검정 배경 (피그마: Fill) */
-  display: flex; /* 내부 아이콘 Flex 배치 (피그마: Auto Layout (Flex일 때)) */
+  border-radius: var(--radius-full);
+  background-color: var(--color-black-40);
+  display: flex;
   align-items: center;
-  justify-content: center; /* 가로 방향 가운데 정렬 (피그마: Auto Layout - Alignment (주축)) */
-  color: var(--color-white); /* 아이콘 색상 (피그마: Text - Fill) */
+  justify-content: center;
+  color: var(--color-white);
 }
-
-/* 좌우 이동 버튼 안의 화살표 아이콘 크기 */
 .sw-hero .nav-btn .btn-pg-icon-full-lg .icon-pg-arwright-lg {
   width: var(--icon-md);
   height: var(--icon-md);
 }
-
-/* 왼쪽 이동 버튼의 화살표 방향 */
 .sw-hero .nav-btn .btn-pg-icon-full-lg .icon-pg-arwright-lg.lt {
-  transform: rotate(
-    -180deg
-  ); /* 화살표를 180도 회전 (피그마: Rotation (rotate일 때)) */
+  transform: rotate(-180deg); /* 왼쪽 화살표로 쓰기 위해 반대 방향으로 회전 */
 }
-
-/* 화살표 SVG 크기 */
 .sw-hero .nav-btn .btn-pg-icon-full-lg .icon-pg-arwright-lg svg {
   width: 100%;
   height: 100%;
 }
-
-/* 화살표 SVG 선 모양 */
 .sw-hero .nav-btn .btn-pg-icon-full-lg .icon-pg-arwright-lg svg path {
-  stroke: currentColor; /* 현재 글자색을 선 색상으로 사용 */
+  stroke: currentColor;
   stroke-width: 2.5px;
 }
 
-/* 페이지 번호와 재생 버튼을 포함하는 영역 */
 .sw-hero .page-btn {
 }
-
-/* 슬라이드 페이지 번호 영역 */
 .sw-hero .page-btn .swiper-pagination {
-  display: flex; /* 페이지 번호들을 Flex로 배치 (피그마: Auto Layout (Flex일 때)) */
+  display: flex;
   gap: 8px;
   align-items: center;
   height: 16px;
   font-size: 18px;
   line-height: 16px;
-  color: var(
-    --color-white-50
-  ); /* 기본 페이지 번호 색상 (피그마: Text - Fill) */
+  color: var(--color-white-50);
 }
-
-/* 현재 페이지 번호 */
 .sw-hero .page-btn .swiper-pagination .swiper-pagination-current {
-  color: var(
-    --color-white
-  ); /* 현재 페이지 번호를 흰색으로 표시 (피그마: Text - Fill) */
+  color: var(--color-white); /* 현재 페이지 번호만 밝게 강조 */
 }
-
-/* 전체 페이지 수 */
 .sw-hero .page-btn .swiper-pagination .swiper-pagination-total {
 }
-
-/* 슬라이드 재생·정지 버튼 영역 */
 .sw-hero .page-btn .rolling {
 }
-
-/* 재생·정지 아이콘 공통 */
 .sw-hero .page-btn .rolling .icon-pg-play {
   color: var(--color-white);
 }
-
-/* 슬라이드 정지 아이콘 영역 */
 .sw-hero .page-btn .rolling .icon-pg-play .stop {
   display: block;
   width: 16px;
   height: 16px;
 }
-
-/* 정지 아이콘 SVG */
 .sw-hero .page-btn .rolling .icon-pg-play .stop svg {
   width: 100%;
   height: 100%;
 }
-
-/* 정지 아이콘 SVG 내부 사각형 */
 .sw-hero .page-btn .rolling .icon-pg-play .stop svg rect {
-  fill: currentColor; /* 현재 색상을 내부 채우기 색상으로 사용 */
+  fill: currentColor; /* SVG 도형 내부의 채우기 색상을 설정 */
 }
-
-/* 슬라이드 재생 아이콘 영역 */
 .sw-hero .page-btn .rolling .icon-pg-play .play {
   display: block;
-
   /* display: none; */
-
   width: 16px;
   height: 16px;
 }
-
-/* 재생 아이콘 SVG */
 .sw-hero .page-btn .rolling .icon-pg-play .play svg {
   width: 100%;
   height: 100%;
 }
-
-/* 재생 아이콘 SVG 내부 선 */
 .sw-hero .page-btn .rolling .icon-pg-play .play svg path {
   fill: currentColor;
 }
 
-/* ----------------------------------------
-   빠른 메뉴 영역
-   아이콘과 메뉴명을 가로로 나열하는 영역
----------------------------------------- */
-
-/* 빠른 메뉴 섹션의 전체 너비와 위아래 간격 */
+/* quick nav section */
 .main-quick-nav {
   width: 100%;
   max-width: var(--layout-max);
-  margin: 62px auto 0; /* 위쪽 여백 62px, 좌우 자동 가운데 정렬 */
-  padding-bottom: 72px; /* 아래쪽 안쪽 여백 (피그마: Padding (Bottom)) */
+  margin: 62px auto 0;
+  padding-bottom: 72px; /* 요소 안쪽 아래쪽 여백을 설정 */
 }
-
-/* 빠른 메뉴 제목 */
 .main-quick-nav h3 {
-  font-size: 26px;
+  font-size: var(--fs-section);
   letter-spacing: var(--ls-base);
   line-height: var(--lh-title);
 }
-
-/* 빠른 메뉴 제목 중 강조 글자 */
 .main-quick-nav h3 strong {
   font-weight: var(--fw-extrabold);
 }
 
-/* 빠른 메뉴 슬라이더 영역 */
 .sw-quick {
   padding-top: var(--space-8);
 }
-
-/* 빠른 메뉴 슬라이더의 전체 항목 묶음 */
 .sw-quick .swiper-wrapper {
-  display: flex; /* 슬라이드 항목 가로 배치 (피그마: Auto Layout (Flex일 때)) */
+  display: flex;
   align-items: center;
 }
-
-/* 빠른 메뉴 슬라이드 한 칸 */
 .sw-quick .swiper-slide {
   width: 122px;
 }
-
-/* 빠른 메뉴 링크 */
 .sw-quick .swiper-slide a {
-  display: flex; /* 내부 요소 Flex 배치 (피그마: Auto Layout (Flex일 때)) */
-  flex-direction: column; /* 아이콘과 글자를 세로로 배치 (피그마: Auto Layout - Direction) */
-  align-items: center; /* 가로 방향 가운데 정렬 (피그마: Auto Layout - Alignment (교차축)) */
+  display: flex;
+  flex-direction: column; /* Flex 항목이 나열되는 방향을 설정 (Figma: Auto Layout 방향) */
+  align-items: center;
 }
-
-/* 빠른 메뉴 이름 */
 .sw-quick .swiper-slide a strong {
   display: block;
   padding-top: var(--space-4);
@@ -510,220 +360,157 @@ button:focus-visible {
   line-height: var(--lh-tight);
   letter-spacing: -0.05em;
 }
-
-/* 빠른 메뉴 아이콘을 감싸는 원형 영역 */
 .sw-quick .swiper-slide a .icon {
-  display: flex; /* 내부 이미지 Flex 배치 (피그마: Auto Layout (Flex일 때)) */
+  display: flex;
   align-items: center;
   justify-content: center;
-  width: 88px; /* 아이콘 영역 너비 (피그마: Width) */
-  height: 88px; /* 아이콘 영역 높이 (피그마: Height) */
+  width: 88px;
+  height: 88px;
   border-radius: 36px;
-  box-shadow: 0 0 6px rgba(26, 26, 26, 0.15); /* 바깥 그림자 (피그마: Effects - Drop shadow) */
-  transition: border-radius 0.5s ease-in-out; /* 모서리 변화 애니메이션 */
+  box-shadow: 0 0 6px rgba(26, 26, 26, 0.15);
+  transition: border-radius 0.5s ease-in-out; /* 속성 변화가 일정 시간에 걸쳐 부드럽게 진행되도록 설정 */
 }
-
-/* 빠른 메뉴 아이콘 이미지 */
 .sw-quick .swiper-slide a .icon img {
-  width: 60px; /* 이미지 너비 (피그마: Width) */
-  height: auto; /* 이미지 비율에 맞춰 높이 자동 계산 (피그마: Height) */
-
+  width: 60px;
+  height: auto;
   /* object-fit: contain; */
 }
-
-/* 빠른 메뉴에 마우스를 올렸을 때 아이콘 모양 변경 */
 .sw-quick .swiper-slide a:hover .icon {
-  border-radius: var(
-    --radius-full
-  ); /* 완전한 원형으로 변경 (피그마: Corner radius) */
+  border-radius: var(--radius-full); /* hover 시 완전한 원으로 변형 */
 }
 
-/* ----------------------------------------
-   AI 추천 콘텐츠 영역
-   제목과 카드형 콘텐츠 목록
----------------------------------------- */
-
-/* AI 추천 콘텐츠 섹션의 배경과 위쪽 여백 */
+/* AI digest */
 .ai-digest {
   padding-top: 87px;
-
   background:
     url("../assets/images/bg_ai_digest.png") no-repeat calc(50% + 290px) 0,
-    /* 배경 이미지를 가로 중앙에서 오른쪽으로 290px 이동 */
-    linear-gradient(180deg, #e9f0fe 0%, rgba(242, 246, 255, 0.6) 123.06%); /* 위에서 아래로 색상이 변하는 그라데이션 배경 */
-
+    linear-gradient(180deg, #e9f0fe 0%, rgba(242, 246, 255, 0.6) 123.06%);
   /* background-size: auto; */
 }
-
-/* AI 추천 콘텐츠 제목과 아이콘을 묶는 영역 */
 .ai-digest .title-wrap {
-  display: flex; /* 제목과 아이콘 가로 배치 (피그마: Auto Layout (Flex일 때)) */
-  width: var(--layout-max); /* 영역 너비 (피그마: Width) */
+  display: flex;
+  width: var(--layout-max);
   align-items: center;
   gap: var(--space-3);
-  margin: 0 auto; /* 좌우 자동 여백으로 가운데 정렬 */
+  margin: 0 auto;
 }
-
-/* AI 추천 콘텐츠 제목 */
 .ai-digest h3 {
-  font-size: 26px;
+  font-size: var(--fs-section);
   letter-spacing: var(--ls-base);
   line-height: var(--lh-title);
 }
-
-/* AI 추천 콘텐츠 제목 중 강조 글자 */
 .ai-digest h3 strong {
   font-weight: var(--fw-extrabold);
 }
-
-/* 제목 옆 정보 아이콘 영역 */
 .ai-digest .title-wrap .icon-pg-info-md {
-  flex: 0 0 20px; /* 늘어나거나 줄어들지 않고 기본 너비 20px 유지 */
-
+  flex: 0 0 20px; /* Flex 항목이 차지할 공간과 늘어남·줄어듦을 설정 */
   /* width: 20px; */
-
   height: 20px;
 }
-
-/* 정보 아이콘 SVG */
 .ai-digest .title-wrap .icon-pg-info-md svg {
   width: 100%;
   height: 100%;
 }
-
-/* 정보 아이콘을 눌렀을 때 표시할 설명 레이어 */
 .ai-digest .title-wrap .wrap-layerpop {
-  display: none; /* 현재는 숨김 처리 */
+  display: none; /* 안내 레이어팝업은 기본적으로 숨김 */
 }
-
-/* AI 추천 콘텐츠 슬라이더 영역 */
 .sw-ai {
   position: relative;
-  padding: 37px 0 86px; /* 요소 안쪽 여백을 지정 (피그마: Padding) */
+  padding: 37px 0 86px;
 }
-
-/* AI 추천 콘텐츠 슬라이더의 전체 항목 묶음 */
 .sw-ai .swiper-wrapper {
   display: flex;
-
   /* swiper 설정 값이라 나중에 삭제 */
-
-  gap: 24px; /* 카드 사이 간격 (피그마: Auto Layout - Gap) */
+  gap: 24px;
   align-items: center;
 }
-
-/* AI 추천 카드 한 장의 크기 */
 .sw-ai .swiper-slide {
-  width: 410px; /* 카드 너비 (피그마: Width) */
-  height: 376px; /* 카드 높이 (피그마: Height) */
+  width: 410px;
+  height: 376px;
 }
-
-/* AI 추천 카드 내부 콘텐츠 영역 */
 .sw-ai .swiper-slide .cont {
-  height: 100%; /* 카드 높이 전체 사용 (피그마: Height) */
-  padding: 52px 36px 0; /* 위·좌우 안쪽 여백 (피그마: Padding) */
-  background-color: var(--color-white); /* 카드 배경색 (피그마: Fill) */
-  border-radius: 20px; /* 카드 모서리 둥글기 (피그마: Corner radius) */
-  box-shadow: 0 0 20px #d0dbf0; /* 카드 바깥 그림자 (피그마: Effects - Drop shadow) */
   position: relative;
-  overflow: hidden; /* 카드 밖으로 넘치는 내용 숨김 (피그마: Clip content) */
+  height: 100%;
+  padding: 52px 36px 0;
+  background-color: var(--color-white);
+  border-radius: 20px;
+  box-shadow: 0 0 20px #d0dbf0;
+  overflow: hidden;
 }
-
-/* AI 추천 카드의 분류 표시 */
 .sw-ai .swiper-slide .cont em {
-  position: absolute; /* 카드 내부 기준으로 위치 지정 (피그마: Absolute position (Auto Layout)) */
+  position: absolute;
   left: 36px;
-  top: 0; /* 위쪽 위치 */
+  top: 0;
   display: flex;
   align-items: center;
   gap: var(--space-1);
   padding: 0 var(--space-2);
   height: 32px;
-
   /* line-height: 32px; */
-
   font-size: var(--fs-sm);
   font-weight: 700;
   color: var(--color-white);
-  background-color: var(--color-primary-50); /* 배경색 (피그마: Fill) */
-  border-radius: 0 0 4px 4px; /* 아래쪽 모서리만 둥글게 (피그마: Corner radius) */
+  background-color: var(--color-primary-50);
+  border-radius: 0 0 4px 4px;
 }
-
-/* 카드 분류 표시 안의 파일 아이콘 */
 .sw-ai .swiper-slide .cont em .icon-filetex-sm {
-  flex: 0 0 16px; /* 아이콘 너비 16px 고정 */
+  flex: 0 0 16px;
   height: 16px;
 }
-
-/* 파일 아이콘 SVG */
 .sw-ai .swiper-slide .cont em .icon-filetex-sm svg {
   width: 100%;
   height: 100%;
 }
-
-/* 파일 아이콘 SVG의 선 */
 .sw-ai .swiper-slide .cont em .icon-filetex-sm svg path {
   stroke: currentColor;
 }
-
-/* 카드 제목과 썸네일을 나란히 배치하는 영역 */
 .sw-ai .swiper-slide .cont .tit {
   display: flex;
   align-items: center;
-  height: 52px; /* 영역 높이 (피그마: Height) */
-  margin-left: 68px; /* 왼쪽 바깥 여백 */
+  height: 52px;
+  margin-left: 68px; /* 요소 왼쪽 바깥 여백을 설정 */
 }
-
-/* AI 추천 카드 제목 */
 .sw-ai .swiper-slide .cont .tit strong {
   font-size: var(--fs-lg);
   font-weight: var(--fw-semibold);
   line-height: var(--lh-title);
   color: var(--color-primary-50);
   letter-spacing: -0.05em;
-  display: -webkit-box; /* 여러 줄 말줄임을 위한 박스 형태 */
-  -webkit-box-orient: vertical; /* 박스 내부 내용을 세로 방향으로 배치 */
-  -webkit-line-clamp: 2; /* 최대 두 줄까지만 표시 */
-  line-clamp: 2;
-  overflow: hidden; /* 넘치는 글자 숨김 (피그마: Clip content) */
-  text-overflow: ellipsis; /* 넘치는 글자를 말줄임표(...)로 표시 */
+  display: -webkit-box; /* 말줄임(여러 줄 자르기)을 쓰기 위한 박스 방식 */
+  -webkit-box-orient: vertical; /* 여러 줄 말줄임에서 콘텐츠가 진행되는 방향을 설정 */
+  -webkit-line-clamp: 2; /* 표시할 최대 줄 수를 설정하는 브라우저 확장 속성 */
+  line-clamp: 2; /* 표시할 최대 줄 수를 제한 */
+  overflow: hidden;
+  text-overflow: ellipsis; /* 영역을 넘긴 글자의 표시 방식(예: 말줄임표)을 설정 */
 }
-
-/* AI 추천 카드 설명 문단 */
 .sw-ai .swiper-slide .cont p {
-  box-sizing: content-box; /* 너비·높이에 padding과 border를 포함하지 않고 별도로 계산 */
+  box-sizing: content-box; /* padding/border를 높이에 포함하지 않도록 변경 */
   margin-top: 20px;
   padding-top: 17px;
-  border-top: 1px solid #e9e9f4; /* 위쪽에 1px 테두리 표시 (피그마: Stroke (Top)) */
+  border-top: 1px solid #e9e9f4; /* 요소 위쪽 테두리의 두께·모양·색상을 설정 */
   color: var(--color-gray-70);
-  height: 144px; /* 콘텐츠 영역 높이 (피그마: Height) */
+  height: 144px;
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 6; /* 최대 여섯 줄까지만 표시 */
+  -webkit-line-clamp: 6; /* 본문은 최대 6줄까지 표시 */
   line-clamp: 6;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
-/* AI 추천 카드 썸네일 영역 */
 .sw-ai .swiper-slide .cont .thumbs {
   position: absolute;
   left: 36px;
   top: 52px;
-  width: 52px; /* 썸네일 너비 (피그마: Width) */
-  height: 52px; /* 썸네일 높이 (피그마: Height) */
+  width: 52px;
+  height: 52px;
   border-radius: var(--radius-full);
-  overflow: hidden; /* 원형 영역 밖 이미지 숨김 (피그마: Clip content) */
+  overflow: hidden;
 }
-
-/* AI 추천 카드 썸네일 이미지 */
 .sw-ai .swiper-slide .cont .thumbs img {
   width: 100%;
   height: 100%;
-  object-fit: cover; /* 이미지 비율 유지하며 영역 채우기 (피그마: Image - Fill mode (Cover/Crop)) */
+  object-fit: cover;
 }
-
-/* AI 추천 카드 내부 작은 버튼 */
 .sw-ai .swiper-slide .cont .btn-pg-xs {
   position: absolute;
   left: 36px;
@@ -731,68 +518,56 @@ button:focus-visible {
   padding: 0 var(--space-3);
   height: 32px;
   font-size: var(--fs-sm);
-  color: var(--color-text);
-  border-radius: var(
-    --radius-full
-  ); /* 완전한 원형 모서리 (피그마: Corner radius) */
   font-weight: 500;
-  background-color: #f3f3fa; /* 버튼 배경색 (피그마: Fill) */
+  color: var(--color-text);
+  border-radius: var(--radius-full);
+  background-color: #f3f3fa;
   display: flex;
   align-items: center;
 }
-
 .sw-ai .swiper-slide .cont .btn-pg-xs span {
   /* line-height: 32px; */
-  letter-spacing: normal; /* 부모에게 적용된 글자 간격을 기본값으로 되돌림 (피그마: Typography - Letter spacing) */
+  letter-spacing: normal;
 }
-
-/* AI 추천 슬라이드 좌우 이동 버튼 영역 */
 .sw-ai .page-btn {
   position: absolute;
-  left: 50%; /* 부모 너비의 가운데 지점에 배치 */
-  top: 50%; /* 부모 높이의 가운데 지점에 배치 */
+  left: 50%;
+  top: 50%;
   width: 100%;
-  max-width: var(--layout-max); /* 최대 너비 제한 */
-  /* background-color: aqua; */
+  max-width: var(--layout-max);
   transform: translateX(
     -50%
-  ); /* 자신의 너비 절반만큼 왼쪽으로 이동, 가운데 정렬 */
-  z-index: 5; /* 겹치는 요소의 앞뒤 표시 순서를 지정 (피그마: Layer order) */
+  ); /* 가로 중앙 정렬을 위해 자기 너비의 절반만큼 왼쪽으로 이동 */
+  z-index: 5;
 }
 .sw-ai .page-btn .swiper-button-prev {
-  position: absolute; /* 요소의 배치 기준 및 위치 지정 방식을 설정 (피그마: Absolute position (Auto Layout)) */
-  left: 0; /* 기준 위치에서 왼쪽 간격을 지정 */
-  top: 0; /* 기준 위치에서 위쪽 간격을 지정 */
-  width: 40px; /* 요소의 너비를 지정 (피그마: Width) */
-  height: 40px; /* 요소의 높이를 지정 (피그마: Height) */
-  border-radius: var(
-    --radius-full
-  ); /* 요소 모서리의 둥글기를 지정 (피그마: Corner radius) */
-  background-color: var(
-    --color-white
-  ); /* 요소의 배경색을 지정 (피그마: Fill) */
-  border: 1px solid #949499; /* 테두리의 두께·종류·색상을 한 번에 지정 (피그마: Stroke) */
-
-  transform: translate(-50%, -50%); /* 요소의 이동·회전·크기 변형을 지정 */
-}
-.sw-ai .page-btn .swiper-button-next {
   position: absolute;
+  left: 0;
   top: 0;
-  right: 0; /* 기준 위치에서 오른쪽 간격을 지정 */
   width: 40px;
   height: 40px;
   border-radius: var(--radius-full);
   background-color: var(--color-white);
   border: 1px solid #949499;
-
-  transform: translate(50%, -50%);
+  transform: translate(-50%, -50%); /* 이전 버튼을 기준점에서 정중앙으로 이동 */
+}
+.sw-ai .page-btn .swiper-button-next {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-white);
+  border: 1px solid #949499;
+  transform: translate(50%, -50%); /* 다음 버튼을 기준점에서 정중앙으로 이동 */
 }
 .sw-ai .page-btn button {
   width: 100%;
   height: 100%;
-  display: flex; /* 요소의 화면 표시 및 레이아웃 방식을 지정 (피그마: Auto Layout (Flex일 때)) */
-  align-items: center; /* Flex 항목을 교차축 방향으로 정렬 (피그마: Auto Layout - Alignment (교차축)) */
-  justify-content: center; /* Flex 항목을 주축 방향으로 정렬 (피그마: Auto Layout - Alignment (주축)) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .sw-ai .page-btn button span {
   width: 16px;
@@ -802,29 +577,27 @@ button:focus-visible {
   justify-content: center;
 }
 .sw-ai .page-btn button span.lt {
-  transform: rotate(
-    90deg
-  ); /* 요소의 이동·회전·크기 변형을 지정 (피그마: Rotation (rotate일 때)) */
+  transform: rotate(90deg); /* 왼쪽 화살표 방향 */
 }
 .sw-ai .page-btn button span.rt {
-  transform: rotate(-90deg);
+  transform: rotate(-90deg); /* 오른쪽 화살표 방향 */
 }
 .sw-ai .page-btn button span svg {
   width: 14px;
   height: 14px;
 }
 .sw-ai .page-btn button span svg path {
-  stroke: #3d3d43; /* stroke 속성의 값을 지정 */
-  stroke-width: var(--stroke-slide-nav); /* stroke-width 속성의 값을 지정 */
+  stroke: #3d3d43;
+  stroke-width: var(--stroke-slide-nav);
 }
 
 .promo-banner {
-  margin: 72px 0 0; /* 요소 바깥쪽 여백을 지정 */
+  margin: 72px 0 0;
 }
 .sw-promo-banner a {
-  position: relative; /* 요소의 배치 기준 및 위치 지정 방식을 설정 */
+  position: relative;
   width: 100%;
-  max-width: var(--layout-max); /* 요소가 커질 수 있는 최대 너비를 지정 */
+  max-width: var(--layout-max);
   margin: 0 auto;
   height: 160px;
   display: flex;
@@ -836,58 +609,54 @@ button:focus-visible {
   left: 0;
   top: 0;
   width: 100%;
-  height: 100%;
   max-width: 24.5%;
-  display: inline-block; /* 요소의 화면 표시 및 레이아웃 방식을 지정 */
+  height: 100%;
+  display: inline-block;
 }
 .sw-promo-banner a .banner-img.right {
-  right: 0;
   left: auto;
+  right: 0;
 }
 .sw-promo-banner a .banner-img img {
   width: 100%;
   height: 100%;
-  object-fit: cover; /* 이미지가 지정된 영역 안에 맞춰지는 방식을 지정 (피그마: Image - Fill mode (Cover/Crop)) */
+  object-fit: cover;
 }
 .sw-promo-banner a .cont {
   padding: 0 30%;
-  text-align: center; /* 텍스트의 가로 정렬 방식을 지정 (피그마: Typography - Text alignment) */
+  text-align: center;
 }
 .sw-promo-banner a .cont strong {
   display: block;
-  font-size: 28px; /* 글자 크기를 지정 (피그마: Typography - Size) */
-  font-weight: var(
-    --fw-extrabold
-  ); /* 글자 굵기를 지정 (피그마: Typography - Weight) */
-  letter-spacing: -0.02em; /* 글자 사이의 간격을 지정 (피그마: Typography - Letter spacing) */
-  line-height: var(
-    --lh-tight
-  ); /* 줄 간격을 지정 (피그마: Typography - Line height) */
+  font-size: 28px;
+  font-weight: var(--fw-extrabold);
+  letter-spacing: var(--ls-base);
+  line-height: var(--lh-tight);
 }
 .sw-promo-banner a .cont p {
-  margin-top: var(--space-2); /* 요소 위쪽 바깥 여백을 지정 */
+  margin-top: var(--space-2);
   font-size: 18px;
   font-weight: 700;
-  letter-spacing: 0.02em;
-  line-height: var(--lh-title);
+  letter-spacing: var(--ls-base);
+  line-height: var(--lh-tight);
 }
 .sw-promo-banner .page-btn {
   position: absolute;
   left: 50%;
-  bottom: 0; /* 기준 위치에서 아래쪽 간격을 지정 */
+  bottom: 0;
   transform: translateX(-50%);
   width: 100%;
   max-width: var(--layout-max);
   z-index: 5;
   display: flex;
   justify-content: flex-end;
-  gap: 2px; /* Flex/Grid 항목 사이의 간격을 지정 (피그마: Auto Layout - Gap) */
+  gap: 2px;
 }
 .sw-promo-banner .page-btn .swiper-pagination {
-  position: static;
+  position: static; /* Swiper 기본값(absolute)을 해제하고 일반 흐름으로 배치 */
   width: auto;
   /* width: fit-content; */
-  display: inline-flex;
+  display: flex;
   gap: 3px;
   height: 24px;
   line-height: 24px;
@@ -895,12 +664,11 @@ button:focus-visible {
   background-color: rgba(0, 0, 0, 0.5);
   font-size: 12px;
   font-weight: 700;
-  color: #d6d6e2; /* 글자색을 지정 (피그마: Text - Fill) */
+  color: #d6d6e2;
 }
 .sw-promo-banner .page-btn .swiper-pagination .swiper-pagination-current {
   color: var(--color-white);
 }
-
 .sw-promo-banner .page-btn .rolling {
   height: 24px;
   background-color: rgba(0, 0, 0, 0.5);
@@ -923,67 +691,166 @@ button:focus-visible {
   width: 100%;
   height: 100%;
 }
+.sw-promo-banner .page-btn .rolling .icon-pg-play span path {
+  fill: var(--color-white);
+}
+.sw-promo-banner .page-btn .rolling .icon-pg-play span rect {
+  fill: var(--color-white);
+}
 .sw-promo-banner .page-btn .rolling .icon-pg-play .stop {
+  /* display: none; */
 }
-
 .sw-promo-banner .page-btn .rolling .icon-pg-play .play {
-  display: none;
+  display: none; /* 재생 아이콘은 기본적으로 숨김 (정지 아이콘만 표시) */
 }
 
-/* 홍보 배너 재생/일시정지 아이콘 색상 */
-.sw-promo-banner .rolling svg rect,
-.sw-promo-banner .rolling svg path {
-  fill: #ffffff;
+.healing-travel {
+  position: relative;
+  width: 100%;
+  max-width: var(--layout-max);
+  margin: 0 auto;
+  padding: 72px 0 0;
+}
+.healing-travel h3 {
+  font-size: var(--fs-section);
+  line-height: var(--lh-title);
+  letter-spacing: var(--ls-base);
+  padding-bottom: var(--space-8);
+}
+.healing-travel h3 strong {
+  font-weight: var(--fw-extrabold);
 }
 
+.healing-travel .container {
+  text-align: center;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.sw-healing-travel {
+}
+.sw-healing-travel .swiper-slide {
+  position: relative;
+  width: 410px;
+  height: 547px;
+}
+.sw-healing-travel .swiper-slide .icon-pg-heart-lg {
+  position: absolute;
+  right: var(--space-3); /* 오른쪽 기준 위치에서 떨어질 거리를 설정 */
+  top: var(--space-3);
+  width: 24px;
+  height: 24px;
+  z-index: 5;
+  display: inline-flex; /* 요소의 화면 표시 및 내부 배치 방식을 설정 */
+  align-items: center;
+  justify-content: center;
+}
+
+.sw-healing-travel .swiper-slide .icon-pg-heart-lg svg {
+  width: 100%;
+  height: 100%;
+}
+.sw-healing-travel .swiper-slide .icon-pg-heart-lg svg path {
+  stroke-width: 1.8px;
+}
+.sw-healing-travel .swiper-slide a {
+  position: relative;
+  display: block;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  text-align: left;
+}
+.sw-healing-travel .swiper-slide a .tit {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 174px;
+  /* 카드마다 색이 달라요: HTML의 style="--base-rgb: R, G, B" 값을 가져와 투명도만 바꿔 써요 (원본 작성값) */
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0) -3.3%,
+    rgba(var(--base-rgb), 0.225) 17.82%,
+    rgba(var(--base-rgb), 0.85) 55.48%,
+    rgba(var(--base-rgb), 1) 100%
+  );
+}
+.sw-healing-travel .swiper-slide a .healing-img {
+  display: block;
+  height: 100%;
+}
+.sw-healing-travel .swiper-slide a .healing-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sw-healing-travel .swiper-slide a .tit {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 174px;
+}
+.sw-healing-travel .swiper-slide a .tit strong {
+  position: absolute;
+  left: var(--space-8);
+  right: var(--space-8);
+  bottom: 25px;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  line-height: 28px;
+  letter-spacing: var(--ls-base);
+  color: var(--color-white);
+}
+.sw-healing-travel .page-btn {
+}
 /* main styling end */
 
-/* ========================================
-   FOOTER 영역
-   사이트 하단 정보 영역
-======================================== */
-
-/* 사이트 하단 푸터 전체 */
+/* footer styling start */
 .footer {
   width: 100%;
   background-color: violet;
 }
-
 /* footer styling end */
 
 /* study modal */
 .modal {
-  position: fixed;
+  position: fixed; /* 스크롤과 상관없이 화면에 고정 */
   left: 0;
   top: 0;
   width: 100%;
   height: 100%;
   background-color: rgba(0, 0, 0, 0.6);
   z-index: 999;
-  overflow: hidden; /* 요소 영역을 벗어나는 콘텐츠의 표시 방식을 지정 (피그마: Clip content) */
-  overscroll-behavior: contain; /* 스크롤 경계에 도달했을 때 바깥 스크롤로 전달되는 동작을 제어 */
+  overflow-y: auto; /* 세로 방향으로 넘치는 콘텐츠의 표시·스크롤 방식을 설정 */
+  overscroll-behavior: contain; /* 스크롤이 영역 끝에 닿았을 때 바깥 영역으로 이어질지 설정 */
 }
 .modal.close {
-  display: none;
+  display: none; /* close 클래스가 붙으면 모달을 숨김 */
 }
 .modal-inner {
   position: absolute;
   left: 50%;
   top: 50%;
+  transform: translate(-50%, -50%); /* 모달을 화면 정중앙에 배치 */
   width: 400px;
-  transform: translate(-50%, -50%);
   background-color: #f3f3fa;
   padding: 8px 16px;
   display: flex;
-  flex-direction: column; /* Flex 항목의 배치 방향을 지정 (피그마: Auto Layout - Direction) */
+  flex-direction: column;
   align-items: center;
 }
 .modal-inner strong {
-  text-align: center;
+  width: 100%;
   font-size: 24px;
   font-weight: 700;
-  width: 100%;
-  margin-bottom: 8px; /* 요소 아래쪽 바깥 여백을 지정 */
+  text-align: center;
+  margin-bottom: 8px; /* 요소 아래쪽 바깥 여백을 설정 */
 }
 .modal-inner p {
   font-size: 18px;
@@ -995,11 +862,12 @@ button:focus-visible {
   justify-content: center;
   padding: 4px 8px;
   background-color: rgba(26, 26, 26, 0.12);
-  /* 요소의 배경색을 지정 (피그마: Fill) */
   border: 1px solid #3d3d43;
-  border-radius: var(--radius-full);
+  font-weight: 500;
+  margin-bottom: 4px;
+  border-radius: 999px;
 }
 .modal-inner .modal-close {
   font-size: 18px;
-  font-weight: 800px;
+  font-weight: 800;
 }

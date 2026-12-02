@@ -41,11 +41,13 @@
   --fs-sm: 14px; /* 작은 버튼 글자 */
   --fs-base: 16px; /* 본문 */
   --fs-lg: 20px; /* 메뉴, 부제목 */
+  --fs-section: 26px; /* h3*/
   --fs-display: 40px; /* 히어로 제목 */
 
   /* 글자 굵기 (font-weight) */
   --fw-regular: 400;
   --fw-semibold: 600;
+  --fw-bold: 700;
   --fw-extrabold: 800;
 
   /* 줄 간격 (line-height) — 단위 없이: 글자 크기의 몇 배 */
