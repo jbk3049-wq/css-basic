@@ -1,23 +1,31 @@
-const VISIBLE = 3; // 좌우로 보일 카드 수
+const stopPlayBtn = document.querySelector(".sw-promo-banner .icon-pg-play");
+const stop = stopPlayBtn.querySelector(".stop");
+const play = stopPlayBtn.querySelector(".play");
 
-const updateVisible = ({ slides, activeIndex }) =>
-  slides.forEach((slide, i) => {
-    const diff = Math.abs(i - activeIndex);
-    const show = Math.min(diff, slides.length - diff) <= VISIBLE;
-    slide.style.opacity = +show;
-    slide.style.pointerEvents = show ? "auto" : "none";
-  });
-
-const swHealingTravel = new Swiper(".sw-healing-travel", {
-  slidesPerView: "auto",
-  effect: "cards",
-  centeredSlides: true,
+const swPromoBannerSwiper = new Swiper(".sw-promo-banner", {
   loop: true,
-  cardsEffect: { slideShadows: false, rotate: false, perSlideOffset: 50.6 },
-  navigation: {
-    nextEl: ".sw-healing-travel .swiper-button-next",
-    prevEl: ".sw-healing-travel .swiper-button-prev",
+  speed: 500,
+  autoplay: {
+    delay: 3000,
+    disableOnInteraction: false,
   },
-  pagination: { el: ".sw-healing-travel .swiper-pagination" },
-  on: { init: updateVisible, slideChange: updateVisible },
+  pagination: {
+    el: ".sw-promo-banner .swiper-pagination",
+    type: "fraction",
+  },
+});
+
+// 슬라이드 정지, 재생 버튼 기능
+stopPlayBtn.addEventListener("click", () => {
+  if (swPromoBannerSwiper.autoplay.running) {
+    // 돌아가는 중 -> 멈추기
+    swPromoBannerSwiper.autoplay.stop();
+    stop.style.display = "none";
+    play.style.display = "block";
+  } else {
+    // 멈추 있음 -> 다시 시작
+    swPromoBannerSwiper.autoplay.start();
+    stop.style.display = "block";
+    play.style.display = "none";
+  }
 });
