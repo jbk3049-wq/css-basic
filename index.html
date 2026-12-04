@@ -30,6 +30,7 @@
     <script src="js/swPromoBanner.js" defer></script>
     <script src="js/swHealingTravel.js" defer></script>
     <script src="js/swTrendTravel.js" defer></script>
+    <script src="js/swOngoingEvent.js" defer></script>
   </head>
   <body>
     <div class="wrap">
@@ -1744,44 +1745,251 @@
         </section>
 
         <!-- 진행중인 전국 축제·공연·행사 영역 -->
-        <section>
+        <!-- 진행중인 전국 축제·공연·행사 영역 (2026-12-04 원본 구조 기준, docs/reference/festival.md 참고) -->
+        <section class="ongoing-event">
           <h3>진행중인 <strong>전국의 축제ㆍ공연ㆍ행사</strong></h3>
-          <!-- swiper slide -->
-          <div>
-            <!-- image slide -->
-            <div>
-              <!-- 대표 카드 하나 -->
-              <div>
+          <!-- 더보기 링크: 원본은 제목 다음, 슬라이드 앞에 있어요 (영역 오른쪽 위에 absolute) -->
+          <a
+            href="#"
+            class="more-view"
+            aria-label="진행중인 전국의 축제ㆍ공연ㆍ행사 더보기"
+          >
+            더보기
+            <span class="icon-pg-chevron-md rt">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path
+                  d="M19 9L12 16L5 9"
+                  stroke="#3D3D43"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+          </a>
+          <!-- Swiper 구조(swiper > swiper-wrapper > swiper-slide), 원본 12장 (2026-12-04) -->
+          <div class="swiper sw-ongoing-event">
+            <div class="swiper-wrapper">
+              <!-- 카드 1 (원본 1) -->
+              <div class="swiper-slide">
                 <a href="#">
-                  <span>
+                  <span class="event-img">
                     <img
                       src="assets/images/ongoing_event_1.jpg"
-                      alt="2026 경북사과홍보행사"
+                      alt="제9회 전주가족영화제"
                     />
                   </span>
-                  <strong>2026 경북사과홍보행사</strong>
-                  <span>2026. 11. 2. ~ 2026. 11. 4.</span>
+                  <strong>제9회 전주가족영화제</strong>
+                  <span class="date">2026. 12. 4. ~ 2026. 12. 5.</span>
+                </a>
+              </div>
+              <!-- 카드 2 (원본 2) -->
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="event-img">
+                    <img
+                      src="assets/images/ongoing_event_2.jpg"
+                      alt="유성온천 크리스마스축제"
+                    />
+                  </span>
+                  <strong>유성온천 크리스마스축제</strong>
+                  <span class="date">2026. 12. 4. ~ 2026. 12. 6.</span>
+                </a>
+              </div>
+              <!-- 카드 3 (원본 3) -->
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="event-img">
+                    <img
+                      src="assets/images/ongoing_event_3.JPG"
+                      alt="광복로 겨울빛 트리축제"
+                    />
+                  </span>
+                  <strong>광복로 겨울빛 트리축제</strong>
+                  <span class="date">2026. 12. 4. ~ 2027. 1. 31.</span>
+                </a>
+              </div>
+              <!-- 카드 4 (원본 4) -->
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="event-img">
+                    <img
+                      src="assets/images/ongoing_event_4.jpg"
+                      alt="오슬로우 빈티지 크리스마스 마켓"
+                    />
+                  </span>
+                  <strong>오슬로우 빈티지 크리스마스 마켓</strong>
+                  <span class="date">2026. 12. 4. ~ 2026. 12. 20.</span>
+                </a>
+              </div>
+              <!-- 카드 5 (원본 5) -->
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="event-img">
+                    <img
+                      src="assets/images/ongoing_event_5.jpg"
+                      alt="강남아이즈 미디어 윈터페스타"
+                    />
+                  </span>
+                  <strong>강남아이즈 미디어 윈터페스타</strong>
+                  <span class="date">2026. 12. 3. ~ 2026. 12. 27.</span>
+                </a>
+              </div>
+              <!-- 카드 6 (원본 6) -->
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="event-img">
+                    <img
+                      src="assets/images/ongoing_event_6.jpg"
+                      alt="2026 럭키칠곡 크리스마스 마켓"
+                    />
+                  </span>
+                  <strong>2026 럭키칠곡 크리스마스 마켓</strong>
+                  <span class="date">2026. 12. 1. ~ 2027. 1. 10.</span>
+                </a>
+              </div>
+              <!-- 카드 7 (원본 7) -->
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="event-img">
+                    <img
+                      src="assets/images/ongoing_event_7.jpg"
+                      alt="2026 강릉 로컬 푸드 팝업스토어"
+                    />
+                  </span>
+                  <strong>2026 강릉 로컬 푸드 팝업스토어</strong>
+                  <span class="date">2026. 12. 1. ~ 2026. 12. 27.</span>
+                </a>
+              </div>
+              <!-- 카드 8 (원본 8) -->
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="event-img">
+                    <img
+                      src="assets/images/ongoing_event_8.jpg"
+                      alt="해운대 빛축제"
+                    />
+                  </span>
+                  <strong>해운대 빛축제</strong>
+                  <span class="date">2026. 11. 28. ~ 2027. 1. 10.</span>
+                </a>
+              </div>
+              <!-- 카드 9 (원본 9) -->
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="event-img">
+                    <img
+                      src="assets/images/ongoing_event_9.jpg"
+                      alt="울산 크리스마스 마켓"
+                    />
+                  </span>
+                  <strong>울산 크리스마스 마켓</strong>
+                  <span class="date">2026. 11. 27. ~ 2026. 12. 26.</span>
+                </a>
+              </div>
+              <!-- 카드 10 (원본 10) -->
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="event-img">
+                    <img
+                      src="assets/images/ongoing_event_10.png"
+                      alt="크리스마스 빌리지 부산 2026"
+                    />
+                  </span>
+                  <strong>크리스마스 빌리지 부산 2026</strong>
+                  <span class="date">2026. 11. 26. ~ 2026. 12. 25.</span>
+                </a>
+              </div>
+              <!-- 카드 11 (원본 11) -->
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="event-img">
+                    <img
+                      src="assets/images/ongoing_event_11.jpg"
+                      alt="20세기 사진 거장전 - 빛, 시간을 멈추다"
+                    />
+                  </span>
+                  <strong>20세기 사진 거장전 - 빛, 시간을 멈추다</strong>
+                  <span class="date">2026. 11. 20. ~ 2027. 3. 28.</span>
+                </a>
+              </div>
+              <!-- 카드 12 (원본 12) -->
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="event-img">
+                    <img
+                      src="assets/images/ongoing_event_12.png"
+                      alt="쿼드, 연극의 질문들：〈화염〉"
+                    />
+                  </span>
+                  <strong>쿼드, 연극의 질문들：〈화염〉</strong>
+                  <span class="date">2026. 11. 14. ~ 2026. 12. 6.</span>
                 </a>
               </div>
             </div>
-            <!-- pagination -->
-            <div>
-              <div>
-                <button>이전</button>
+
+            <!-- 이전·다음 버튼: 원본은 따로 묶는 상자(.page_btn) 없이 swiper 안에 바로 있어요 -->
+            <div class="swiper-button-prev">
+              <button class="btn-pg-icon-full-xs" aria-label="이전 카드">
+                <span class="icon-pg-chevron-xs lt">
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M19 9L12 16L5 9"
+                      stroke="#3D3D43"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+            </div>
+            <div class="swiper-button-next">
+              <button class="btn-pg-icon-full-xs" aria-label="다음 카드">
+                <span class="icon-pg-chevron-xs rt">
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M19 9L12 16L5 9"
+                      stroke="#3D3D43"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+            </div>
+            <!-- 숫자(1 / 12) + 진행 막대 (색다른 주제와 같은 모양)
+                 - 진행 막대: Swiper pagination(type: progressbar)이 채워요
+                 - 숫자: 원본이 직접 만든 함수가 init·slideChange 때 채워요 (JS 단계) -->
+            <div class="pagination-progress">
+              <div class="pagination-fraction">
+                <strong>1</strong> / <span>12</span>
               </div>
-              <div>
-                <button>다음</button>
-              </div>
-              <div>
-                <!-- fraction -->
-                <div></div>
-                <!-- progress bar -->
-                <div></div>
-              </div>
+              <div class="swiper-pagination"></div>
             </div>
           </div>
-          <!-- more -->
-          <a href="#">더보기</a>
         </section>
 
         <!-- 메인 이벤트 영역 -->

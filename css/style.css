@@ -921,7 +921,258 @@ button:focus-visible {
   padding: 133px 0 0;
   z-index: 1;
 }
+.sw-trend-travel .swiper-slide {
+  width: 302px;
+  height: 410px;
+}
+.sw-trend-travel .swiper-slide a {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-top-left-radius: var(--radius-full);
+  border-top-right-radius: var(--radius-full);
+  /* box-shadow: 0 0 20px rgba(26, 26, 26, 0.08); */
+  filter: drop-shadow(0 0 20px rgba(26, 26, 26, 0.08));
+}
+.sw-trend-travel .swiper-slide a .trend-img {
+  display: block;
+  width: 100%;
+  height: 302px;
+  overflow: hidden;
+}
+.sw-trend-travel .swiper-slide a .trend-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sw-trend-travel .swiper-slide a .tit {
+  position: relative;
+  height: 108px;
+  background-color: var(--color-white);
+  border-radius: 0 0 8px 8px;
+  overflow: hidden;
+}
+.sw-trend-travel .swiper-slide a .tit strong {
+  position: absolute;
+  left: var(--space-6);
+  right: var(--space-6);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-base);
+  color: #3d3d43;
+  max-height: 60px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sw-trend-travel .page-btn {
+  position: relative;
+  width: 100%;
+  max-width: var(--layout-max);
+  margin: 0 auto;
+  padding: 0 0 var(--space-1);
+}
+.sw-trend-travel .page-btn .swiper-button-prev {
+  position: absolute;
+  right: 44px;
+  left: auto;
+  top: auto;
+  bottom: var(--space-1);
+  width: 32px;
+  height: 32px;
+  margin: 0;
+}
+.sw-trend-travel .page-btn .swiper-button-next {
+  position: absolute;
+  right: 0;
+  top: auto;
+  bottom: var(--space-1);
+  width: 32px;
+  height: 32px;
+  margin: 0;
+}
+.sw-trend-travel .page-btn button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #949499;
+  border-radius: var(--radius-full);
+  background-color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sw-trend-travel .page-btn button span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+}
+.sw-trend-travel .page-btn button span svg {
+  width: 14px;
+  height: 14px;
+}
+.sw-trend-travel .page-btn button span svg path {
+  stroke-width: var(--stroke-slide-nav);
+}
+.sw-trend-travel .page-btn button span.lt {
+  transform: rotate(90deg);
+}
+.sw-trend-travel .page-btn button span.rt {
+  transform: rotate(-90deg);
+}
+.sw-trend-travel .page-btn .pagination-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 29px;
+  margin-top: 29px;
+}
+.sw-trend-travel .page-btn .pagination-progress .pagination-fraction {
+  display: flex;
+  background-color: #333;
+  border-radius: var(--radius-full);
+  padding: 0 9px;
+  font-size: 15px;
+  font-weight: var(--fw-semibold);
+  line-height: 29px;
+  text-align: center;
+  color: #8e8e8e;
+}
+.sw-trend-travel .page-btn .pagination-progress .pagination-fraction strong {
+  color: var(--color-white);
+  padding-right: 3px;
+}
+.sw-trend-travel .page-btn .pagination-progress .pagination-fraction span {
+  color: #d6d6e2;
+  padding-left: 3px;
+}
+.sw-trend-travel .page-btn .pagination-progress .swiper-pagination {
+  width: 120px;
+  height: 6px;
+  background-color: #eaeaea;
+  border-radius: var(--radius-full);
+  position: relative;
+  overflow: hidden;
+}
+.sw-trend-travel
+  .page-btn
+  .pagination-progress
+  .swiper-pagination
+  .swiper-pagination-progressbar-fill {
+  background-color: #474747;
+  border-radius: var(--radius-full);
+}
+/* =======================일단 혼자 ongoing 파트 연습======================== */
+/* 진행중인 행사 */
+/* .ongoing-event {
+  max-width: 12.8px;
+  margin: 72px auto 0;
+  padding: 72px 0 0;
+  border-top: 1px solid #e9e9f4;
+  position: relative;
+}
+
+섹션 제목
+.ongoing-event h3 {
+  font-size: 26px;
+  font-weight: var(--fw-regular);
+  color: var(--color-text);
+  letter-spacing: var(--ls-base);
+  padding: 0 0 32px;
+  line-height: var(--lh-title);
+} */
+/* .ongoing-event h3 strong {
+  font-weight: var(--fw-extrabold);
+} */
+
+/* 더보기 */
+.ongoing-event .more-view {
+}
+.ongoing-event .more-view .icon-pg-chevron-md {
+}
+.ongoing-event .more-view .icon-pg-chevron-md svg {
+}
+.ongoing-event .more-view .icon-pg-chevron-md svg path {
+}
+
+/* Swiper */
+.sw-ongoing-event {
+}
+.sw-ongoing-event .swiper-wrapper {
+}
+.sw-ongoing-event .swiper-slide {
+}
+.sw-ongoing-event .swiper-slide a {
+}
+
+/* 행사 이미지 */
+.sw-ongoing-event .swiper-slide a .event-img {
+}
+.sw-ongoing-event .swiper-slide a .event-img img {
+}
+
+/* 행사 제목 */
+.sw-ongoing-event .swiper-slide a strong {
+}
+
+/* 행사 날짜 */
+.sw-ongoing-event .swiper-slide a .date {
+}
+
+/* 이전·다음 버튼 */
+.sw-ongoing-event .swiper-button-prev {
+}
+.sw-ongoing-event .swiper-button-next {
+}
+
+/* 버튼 공통 */
+.sw-ongoing-event .swiper-button-prev button,
+.sw-ongoing-event .swiper-button-next button {
+}
+.sw-ongoing-event .swiper-button-prev button span,
+.sw-ongoing-event .swiper-button-next button span {
+}
+.sw-ongoing-event .swiper-button-prev button span svg,
+.sw-ongoing-event .swiper-button-next button span svg {
+}
+.sw-ongoing-event .swiper-button-prev button span svg path,
+.sw-ongoing-event .swiper-button-next button span svg path {
+}
+
+/* 화살표 방향 */
+.sw-ongoing-event .swiper-button-prev button span.lt {
+}
+.sw-ongoing-event .swiper-button-next button span.rt {
+}
+
+/* 숫자 + 진행 막대 */
+.sw-ongoing-event .pagination-progress {
+}
+.sw-ongoing-event .pagination-progress .pagination-fraction {
+}
+.sw-ongoing-event .pagination-progress .pagination-fraction strong {
+}
+.sw-ongoing-event .pagination-progress .pagination-fraction span {
+}
+.sw-ongoing-event .pagination-progress .swiper-pagination {
+}
+.sw-ongoing-event
+  .pagination-progress
+  .swiper-pagination
+  .swiper-pagination-progressbar-fill {
+}
 /* main styling end */
+
+/* ========================================================================== */
 
 /* footer styling start */
 .footer {
@@ -929,6 +1180,8 @@ button:focus-visible {
   background-color: violet; /* 임시 배경색 */
 }
 /* footer styling end */
+
+/* ========================================================================== */
 
 /* study modal */
 .modal {
@@ -986,3 +1239,4 @@ button:focus-visible {
   font-size: 18px; /* 닫기 버튼 글자 크기 */
   font-weight: 800; /* 글자 굵기 */
 }
+/* ========================================================================== */
