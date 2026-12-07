@@ -1,6 +1,5 @@
 const swOngoingEvent = new Swiper(".sw-ongoing-event", {
   slidesPerView: "auto",
-  centeredSlides: true,
   loop: true,
   spaceBetween: 24,
   pagination: {
