@@ -71,7 +71,9 @@
   border-radius: var(--radius-full);
   padding: 0 9px;
   font-size: 15px;
-  font-weight: var(--fw-semibold); /* 원본 700 — 가변 글꼴이라 모양만 맞춤 (글꼴 정리 때) */
+  font-weight: var(
+    --fw-semibold
+  ); /* 원본 700 — 가변 글꼴이라 모양만 맞춤 (글꼴 정리 때) */
   line-height: 29px;
   letter-spacing: normal;
   text-align: center;
@@ -109,7 +111,9 @@
   align-items: center;
   gap: var(--space-1);
   font-size: 18px;
-  font-weight: var(--fw-semibold); /* 원본 700 — 가변 글꼴이라 모양만 맞춤 (글꼴 정리 때) */
+  font-weight: var(
+    --fw-semibold
+  ); /* 원본 700 — 가변 글꼴이라 모양만 맞춤 (글꼴 정리 때) */
   line-height: 24px;
   letter-spacing: normal;
   color: #717171;
@@ -177,18 +181,38 @@
 
 /* [원자] 이름표 (원본 .img em) — 이벤트 미션에서 채워요 */
 .card-badge {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: inline-flex;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 0 3px 0 0;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  line-height: 24px;
+  letter-spacing: normal;
+  color: var(--color-white);
+  background-color: var(--color-blue-400);
 }
 .card-badge.is-winner {
+  background-color: var(--color-gray-70);
 }
 
 /* 변형: 흰 상자 카드 (원본 .main_event .swiper-slide a) — 이벤트 미션에서 채워요 */
 .card-boxed {
+  height: 407px;
+  background-color: var(--color-white);
+  border-radius: var(--radius-md);
+  filter: drop-shadow(0 0 5px rgba(26, 26, 26, 0.08));
 }
 .card-boxed:hover {
+  filter: drop-shadow(0 0 5px rgba(26, 26, 26, 0.2));
 }
-.card-boxed .card-img img {
+.card-boxed .card-img {
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
 }
-.card-boxed .card-title {
-}
+.card-boxed .card-title,
 .card-boxed .card-date {
+  padding: 0 20px;
 }
